@@ -1,4 +1,4 @@
-Just enqueue the JavaScript-file from the plugin to the Customizer (Issue (#90)[https://github.com/bueltge/multisite-global-media/issues/90])
+Just enqueue the JavaScript-file from the plugin to the Customizer (Issue [#90](https://github.com/bueltge/multisite-global-media/issues/90))
 
 ```php
 // Add Global Media Gallery JS to Customize.php
