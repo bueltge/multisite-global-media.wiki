@@ -14,7 +14,7 @@ class Global_Media_ACF {
         $this->siteSwitcher = new MultisiteGlobalMedia\SingleSwitcher();
         $this->store = acf_get_store( 'values' );
 
-        add_filter('acf/load_value/type=image', array($this, 'acf_load_value'), 10, 3);
+        add_filter( 'acf/load_value/type=image', [ $this, 'acf_load_value' ], 10, 3 );
     }
 
     // Fetch ACF file fields across sites when the global prefix is used.
@@ -25,10 +25,10 @@ class Global_Media_ACF {
     // This works around acf_format_value requiring a valid att ID as input, but
     // returning a string/array as output, so it can't be easily filtered.
     function acf_load_value( $value, $post_id, $field ) {
-        if ($this->idPrefixIncludedInAttachmentId((int)$value, $this->site->idSitePrefix())){
-            $formatted = $this->stripSiteIdPrefixFromAttachmentId($this->site->idSitePrefix(), $value);
-            $this->siteSwitcher->switchToBlog($this->site->id());
-            $formatted = acf_format_value( $formatted, $post_id, $field);
+        if ( $this->idPrefixIncludedInAttachmentId( (int)$value, $this->site->idSitePrefix() ) ) {
+            $formatted = $this->stripSiteIdPrefixFromAttachmentId( $this->site->idSitePrefix(), $value );
+            $this->siteSwitcher->switchToBlog( $this->site->id() );
+            $formatted = acf_format_value( $formatted, $post_id, $field );
             $this->siteSwitcher->restoreBlog();
             $this->store->set( "$post_id:{$field['name']}:formatted", $formatted );
         }
