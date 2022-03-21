@@ -12,5 +12,5 @@ function add_multisite_global_media_to_customizer() {
     );
     wp_enqueue_script( 'multisite_global_media' );
 }
-add_action( 'customize_controls_print_footer_scripts', 'add_multisite_global_media_to_customizer' );`
+add_action( 'customize_controls_print_footer_scripts', 'add_multisite_global_media_to_customizer' );
 ```
