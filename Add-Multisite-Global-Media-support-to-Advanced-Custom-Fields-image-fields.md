@@ -1,3 +1,5 @@
+**From 03/2022 supports the plugin the ACF plugin, see #134**
+
 Advanced Custom Fields (ACF) image fields support Multisite Global Media images in the admin, but not in the functions used to display them in the theme. 
 It's tricky for this plugin to handle `wp_get_attachment_url`, because it requires a valid post ID. 
 
